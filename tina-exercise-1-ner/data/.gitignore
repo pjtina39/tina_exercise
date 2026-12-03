@@ -1,0 +1,11 @@
+/ner_result.json
+/articles.parquet
+/articles_ner_sm.parquet
+/articles_ner_lg.parquet
+/articles_ner_trf.parquet
+/articles_ner_sm.json
+/articles_ner_lg.json
+/articles_ner_trf.json
+/ner_result_en_core_web_sm_metaflow.json
+/ner_result_en_core_web_lg_metaflow.json
+/ner_result_en_core_web_trf_metaflow.json

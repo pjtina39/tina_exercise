@@ -1,0 +1,73 @@
+# vars:
+#   - metaflow_params.yaml
+  
+# stages:
+#     load_data:
+#         cmd: poetry run python load_data.py
+#           --partitiondate 2025-01-01
+#           --media_type News
+#           --limit 3000
+#         deps:
+#             - load_data.py  
+#         outs:
+#             - data/articles.parquet
+
+    # # Exercise 1: This is run each of NER models (trf, sm,lg)on data with params.yaml
+    # run_ner:
+    #     foreach: ${models}
+    #     do: 
+    #       cmd: poetry run python run_ner.py
+    #         --model_name ${item.name}
+    #         --load_path data/articles.parquet
+    #         --output_path data/articles_ner_${item.alias}.json
+    #       deps:
+    #           - run_ner.py
+    #           - data/articles.parquet
+    #       outs:
+    #           - data/articles_ner_${item.alias}.json
+
+
+    # # Exercise 2: This is run model in metaflow_params.yaml on larger data
+    # run_ner_metaflow:
+    #     cmd: poetry run python run_ner_metaflow.py run
+    #     deps:
+    #         - run_ner_metaflow.py
+    #         - data/articles.parquet
+    #         - metaflow_params.yaml
+    #     outs:
+    #         - data/ner_result_${model_name}_metaflow.json
+    #     params:
+    #         - metaflow_params.yaml:
+    #             - model_name
+    #             - chunk_size
+    #             - batch_size
+
+
+#This is run ner model on public dataset
+vars:
+  - metaflow_params.yaml
+
+stages:
+
+  load_conllpp_data:
+    cmd: poetry run python load_public_datasets.py
+    deps:
+      - load_public_datasets.py
+    outs:
+      - data/conllpp_data.parquet
+
+
+ 
+  run_ner_conllpp:
+    cmd: poetry run python run_ner_conllpp.py
+    deps: 
+        - run_ner_conllpp.py
+        - data/conllpp_data.parquet
+        - metaflow_params.yaml
+    params:
+        - metaflow_params.yaml:
+            - model_name
+            - chunk_size
+            - batch_size
+    outs:
+      - data/ner_result_{inp.model_name}_conllpp.json

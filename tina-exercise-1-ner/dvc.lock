@@ -1,0 +1,131 @@
+schema: '2.0'
+stages:
+  load-data:
+    cmd: python load_data.py
+    deps:
+    - path: load_data.py
+      hash: md5
+      md5: 690a3528ed0f2146f1fb35351fbe018f
+      size: 1674
+    outs:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 4cf33b3e43f10a4e3549ed578b897b69
+      size: 7718
+  run_ner:
+    cmd: python run_ner.py
+    deps:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 4cf33b3e43f10a4e3549ed578b897b69
+      size: 7718
+    - path: run_ner.py
+      hash: md5
+      md5: 147662de53800051d2ed2b81acc51c41
+      size: 987
+    outs:
+    - path: data/ner_result.json
+      hash: md5
+      md5: a619189d04566b09db8560a6ae482be4
+      size: 5206
+  load_data:
+    cmd: poetry run python load_data.py --partitiondate 2025-01-01 --media_type News
+      --limit 3000
+    deps:
+    - path: load_data.py
+      hash: md5
+      md5: 6928a48e86088a95afd6fb6be4a40f39
+      size: 2112
+    outs:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 669c922472b65436209f2520ff623dc3
+      size: 844574
+  run_ner@0:
+    cmd: poetry run python run_ner.py --model_name en_core_web_sm --load_path data/articles.parquet
+      --output_path data/articles_ner_sm.json
+    deps:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 3b02d1576e33d82d98461fff471c6612
+      size: 7178
+    - path: run_ner.py
+      hash: md5
+      md5: f540791b129ecefa98bba9072d326b0c
+      size: 1448
+    outs:
+    - path: data/articles_ner_sm.json
+      hash: md5
+      md5: 85e2be0f790ed946b2e7967bdaa8ba61
+      size: 9521
+  run_ner@1:
+    cmd: poetry run python run_ner.py --model_name en_core_web_lg --load_path data/articles.parquet
+      --output_path data/articles_ner_lg.json
+    deps:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 3b02d1576e33d82d98461fff471c6612
+      size: 7178
+    - path: run_ner.py
+      hash: md5
+      md5: f540791b129ecefa98bba9072d326b0c
+      size: 1448
+    outs:
+    - path: data/articles_ner_lg.json
+      hash: md5
+      md5: 3ad242b28a950811b280ea870adbcf51
+      size: 9586
+  run_ner@2:
+    cmd: poetry run python run_ner.py --model_name en_core_web_trf --load_path data/articles.parquet
+      --output_path data/articles_ner_trf.json
+    deps:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 3b02d1576e33d82d98461fff471c6612
+      size: 7178
+    - path: run_ner.py
+      hash: md5
+      md5: f540791b129ecefa98bba9072d326b0c
+      size: 1448
+    outs:
+    - path: data/articles_ner_trf.json
+      hash: md5
+      md5: 62ad41542f0059bb277b710c8e8a3a93
+      size: 9495
+  run_ner_metaflow:
+    cmd: poetry run python run_ner_metaflow.py run
+    deps:
+    - path: data/articles.parquet
+      hash: md5
+      md5: 669c922472b65436209f2520ff623dc3
+      size: 844574
+    - path: metaflow_params.yaml
+      hash: md5
+      md5: 8edf38722cb8e26ecac83a0a6e9f08f7
+      size: 63
+    - path: run_ner_metaflow.py
+      hash: md5
+      md5: 7c82f249e95138c1497940fcca0e9cce
+      size: 2747
+    params:
+      metaflow_params.yaml:
+        batch_size: 100
+        chunk_size: 50000
+        model_name: en_core_web_trf
+    outs:
+    - path: data/ner_result_en_core_web_trf_metaflow.json
+      hash: md5
+      md5: f5a03fef5758c14bee1bd1aaf8f9dfe2
+      size: 2763125
+  load_conllpp_data:
+    cmd: poetry run python load_public_datasets.py
+    deps:
+    - path: load_public_datasets.py
+      hash: md5
+      md5: 180c27a827765961f2633eeaeced7448
+      size: 300
+    outs:
+    - path: data/conllpp_data.parquet
+      hash: md5
+      md5: fce0c6bcdd31b15e80c6b300be800423
+      size: 211776

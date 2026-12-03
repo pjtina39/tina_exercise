@@ -1,0 +1,9 @@
+models:
+  - name: "en_core_web_sm"
+    alias: "sm"
+  - name: "en_core_web_lg"
+    alias: "lg"
+  - name: "en_core_web_trf"
+    alias: "trf"
+
+  

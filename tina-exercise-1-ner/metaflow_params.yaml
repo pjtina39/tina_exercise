@@ -1,0 +1,6 @@
+model_name:
+  - "en_core_web_trf"
+  - "en_core_web_lg"
+  - "en_core_web_sm"
+chunk_size: 50000
+batch_size: 100
