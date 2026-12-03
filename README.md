@@ -60,12 +60,15 @@ Run a flow, for example:
 
 ```bash
 cd tina-exercise-1-ner
-uv run python run_ner_conllpp.py run
+uv run python run_ner_conllpp.py show   # print the flow's steps (no data needed)
+uv run python run_ner_conllpp.py run    # needs data/conllpp_data.parquet
 ```
+
+The flows read input from `tina-exercise-1-ner/data/`, which is not included. Create `data/conllpp_data.parquet` (the CoNLL++ dataset) or `data/articles.parquet` before running.
 
 ### Visualisation — [`streamlit/`](streamlit/)
 
-Streamlit apps to browse NER output and per-model metrics:
+Streamlit apps to browse NER output and per-model metrics. They read result files (for example `tina-exercise-1-ner/data/metrics_trf.csv`) produced by the NER exercise, so run that first:
 
 ```bash
 cd streamlit
